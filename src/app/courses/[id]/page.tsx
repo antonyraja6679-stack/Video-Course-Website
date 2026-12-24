@@ -275,10 +275,10 @@ export default function CourseDetailPage() {
                 {/* Companion Guide Card */}
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
                   <GuideCompanion
-                    variant="laptop"
+                    variant="mascot"
                     tipLabel="Study Tip"
                     tip="Watch Module 1 first, then book a 1-on-1 mock interview to test your timing & RTL clarity."
-                    height={175}
+                    height={190}
                   />
                 </div>
               </div>

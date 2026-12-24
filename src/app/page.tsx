@@ -13,7 +13,6 @@ import {
   Video,
   Terminal,
   Compass,
-  Award,
 } from "lucide-react";
 import { usePlatform } from "@/context/PlatformContext";
 import { CourseCard } from "@/components/CourseCard";
@@ -100,7 +99,7 @@ export default function HomePage() {
               </div>
 
               {/* Clean Metric Strip */}
-              <div className="mt-10 grid grid-cols-3 gap-6 border-t border-slate-200 pt-7 max-w-xl">
+              <div className="mt-10 grid grid-cols-1 gap-4 border-t border-slate-200 pt-7 sm:grid-cols-3 sm:gap-6 max-w-xl">
                 <div>
                   <div className="font-mono text-2xl font-bold text-slate-900">14,200+</div>
                   <div className="mt-0.5 text-xs text-slate-500">Indian ECE/VLSI learners</div>
@@ -116,74 +115,15 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Visual Composition: Real Indian Engineer + Interactive Guide Companion */}
-            <div className="lg:col-span-5">
-              <div className="relative rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-end">
-                  {/* Lead Instructor Photo Card */}
-                  <div className="sm:col-span-7 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-                    <img
-                      src="/images/instructor-woman.jpg"
-                      alt="Ananya Deshmukh, Principal RTL Architect at ArkaSemi"
-                      className="h-64 w-full object-cover object-top"
-                    />
-                    <div className="p-3.5 bg-white border-t border-slate-100">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-slate-900">Ananya Deshmukh</span>
-                        <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-blue-700">
-                          RTL Lead
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
-                        Principal Architect · 9 Tape-outs
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Interactive Guide Companion */}
-                  <div className="sm:col-span-5 flex flex-col items-center justify-end rounded-2xl border border-slate-100 bg-slate-50/70 px-2 pt-3 pb-1">
-                    <GuideCompanion
-                      variant="waving"
-                      tipLabel="Course Advisor"
-                      tip="Pick RTL & Verilog first if you're targeting 2027 internships."
-                      height={220}
-                    />
-                  </div>
-                </div>
-
-                {/* Bottom verified learners bar */}
-                <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex -space-x-2">
-                      <img
-                        src="/images/student-girl.jpg"
-                        alt="Student"
-                        className="h-8 w-8 rounded-full border-2 border-white object-cover"
-                      />
-                      <img
-                        src="/images/mentor-man.jpg"
-                        alt="Mentor"
-                        className="h-8 w-8 rounded-full border-2 border-white object-cover"
-                      />
-                      <img
-                        src="/images/students-collab.jpg"
-                        alt="Students"
-                        className="h-8 w-8 rounded-full border-2 border-white object-cover"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-slate-900">
-                        Learners from IITs, NITs &amp; BITS
-                      </p>
-                      <p className="text-[11px] text-slate-500">
-                        Live lab reviews &amp; panel mocks every week
-                      </p>
-                    </div>
-                  </div>
-                  <span className="hidden sm:inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-1 font-mono text-[11px] font-semibold text-emerald-800">
-                    <Award className="h-3.5 w-3.5" /> 4.9 / 5.0
-                  </span>
-                </div>
+            {/* Right Hero Column: Companion Only */}
+            <div className="lg:col-span-5 flex items-center justify-center">
+              <div className="w-full max-w-[380px] flex flex-col items-center justify-center py-2">
+                <GuideCompanion
+                  variant="mascot"
+                  tipLabel="Course Advisor"
+                  tip="Pick RTL & Verilog first if you're targeting 2027 semiconductor internships."
+                  height={340}
+                />
               </div>
             </div>
           </div>
@@ -268,7 +208,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
                   <img
                     src="/images/students-collab.jpg"
@@ -280,7 +220,7 @@ export default function HomePage() {
                     <p className="text-[11px] text-slate-500">Verilog &amp; STA waveform sessions</p>
                   </div>
                 </div>
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 mt-6">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:mt-6">
                   <img
                     src="/images/student-girl.jpg"
                     alt="Indian female engineering student preparing for VLSI interviews"

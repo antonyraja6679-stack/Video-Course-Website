@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-export type CompanionVariant = "waving" | "laptop" | "precision";
+export type CompanionVariant = "mascot" | "waving" | "laptop" | "precision";
 
 interface GuideCompanionProps {
   variant?: CompanionVariant;
@@ -14,15 +14,34 @@ interface GuideCompanionProps {
 }
 
 export function GuideCompanion({
-  variant = "waving",
+  variant = "mascot",
   tip,
   tipLabel,
   height = 280,
   className = "",
 }: GuideCompanionProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  // Interactive subtle perspective tilt for the mascot image variant
+  useEffect(() => {
+    if (variant !== "mascot") return;
+    const handleMove = (e: MouseEvent) => {
+      const container = mountRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / 480));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / 480));
+      setTilt({ rx: -ny * 7, ry: nx * 10 });
+    };
+    window.addEventListener("mousemove", handleMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMove);
+  }, [variant]);
 
   useEffect(() => {
+    if (variant === "mascot") return;
     const container = mountRef.current;
     if (!container) return;
 
@@ -482,6 +501,39 @@ export function GuideCompanion({
       });
     };
   }, [variant, height]);
+
+  if (variant === "mascot") {
+    return (
+      <div className={`relative flex flex-col items-center ${className}`}>
+        {tip && (
+          <div className="mb-2 max-w-[270px] rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-xs">
+            {tipLabel && (
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-blue-700 mb-0.5">
+                {tipLabel}
+              </div>
+            )}
+            <p className="text-xs leading-relaxed text-slate-700">{tip}</p>
+          </div>
+        )}
+        <div
+          ref={mountRef}
+          style={{ height, perspective: "900px" }}
+          className="flex w-full items-center justify-center"
+        >
+          <img
+            src="/images/guide-robot.jpg"
+            alt="Study companion"
+            style={{
+              maxHeight: height,
+              transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              transition: "transform 0.18s ease-out",
+            }}
+            className="h-full w-auto object-contain mix-blend-multiply select-none animate-float-gentle"
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`relative flex flex-col items-center ${className}`}>

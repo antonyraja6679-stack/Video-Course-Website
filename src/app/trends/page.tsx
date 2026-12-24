@@ -83,12 +83,12 @@ export default function IndustryTrendsPage() {
             </div>
 
             <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <div className="w-full max-w-[300px] rounded-2xl border border-slate-200 bg-white p-3.5">
+              <div className="w-full max-w-[300px] rounded-2xl border border-slate-200 bg-white p-4">
                 <GuideCompanion
-                  variant="precision"
+                  variant="mascot"
                   tipLabel="Research Briefing"
                   tip="Read the India Fab Tracker below to see which process & test skills fabs are hiring for."
-                  height={195}
+                  height={205}
                 />
               </div>
             </div>

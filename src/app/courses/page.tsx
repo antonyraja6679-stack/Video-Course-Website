@@ -107,14 +107,14 @@ function CoursesCatalogContent() {
               </div>
             </div>
 
-            {/* Laptop Companion Guide */}
+            {/* Companion Guide */}
             <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <div className="w-full max-w-[300px] rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs">
+              <div className="w-full max-w-[300px] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
                 <GuideCompanion
-                  variant="laptop"
+                  variant="mascot"
                   tipLabel={selectedTrack === "All" ? "Catalog Guide" : selectedTrack}
                   tip={TRACK_TIPS[selectedTrack] || TRACK_TIPS.All}
-                  height={200}
+                  height={210}
                 />
               </div>
             </div>

@@ -266,13 +266,13 @@ function InterviewStudioContent() {
               </div>
             </div>
 
-            {/* Precision Guide Companion */}
+            {/* Companion Guide */}
             <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
               <GuideCompanion
-                variant="precision"
+                variant="mascot"
                 tipLabel="Panel Checklist"
                 tip="Test first-principles timing equations before moving to synthesis or UVM questions."
-                height={200}
+                height={205}
               />
             </div>
           </div>
